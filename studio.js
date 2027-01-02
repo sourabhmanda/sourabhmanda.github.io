@@ -75,7 +75,7 @@ function showBrief(key){
 all('[data-brief]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.onclick=()=>{
  if(b.closest('#resources'))one('#resources').close()
  if(b.closest('#pavilion')){
- look='Pavilion reference: '+[state.finish,state.time,state.floor+' floor selection',state.view+' view',state.furnished?'furnished':'unfurnished'].join(', ')
+ look='Pavilion reference: '+[state.finish,state.time,state.floor==='all'?'both floors':state.floor+' floor',state.view+' view',state.furnished?'furnished':'unfurnished'].join(', ')+'\n'+houseLink()
  one('#pavilion').close()
 
  }
@@ -165,7 +165,17 @@ all('#guide .case-links button').forEach(b=>b.onclick=()=>{one('#ask').value=b.t
 const defaults={time:'day',finish:'oak',floor:'all',view:'pool',furnished:true}
 let state={...defaults},house,version=0
 const host=one('#model'),settings=one('.settings')
+const copyHouse=one('#copy-house')
+function houseLink(){
+ return 'https://sourabhmanda.github.io/#pavilion?'+new URLSearchParams(state)
+}
+if(copyHouse)copyHouse.onclick=async()=>{
+ const link=houseLink()
+ try{await navigator.clipboard.writeText(link);copyHouse.textContent='Link copied'}
+ catch{prompt('Copy this view',link)}
+}
 function update(){
+ if(copyHouse)copyHouse.textContent='Copy setup link'
  for(const key of ['time','finish','floor','view'])for(const b of settings.querySelectorAll('[data-'+key+']')){
  b.setAttribute('aria-pressed',state[key]===b.dataset[key])
  b.onclick=()=>{state[key]=b.dataset[key];update()}
@@ -177,6 +187,8 @@ one('#furnish').onchange=e=>{state.furnished=e.target.checked;update()}
 async function loadHouse(){
  const token=++version
  settings.hidden=false
+ host.classList.remove('still-house')
+ update()
  host.textContent='Building the model…'
  try{
  const m=await import('./pavilion.js')
@@ -184,9 +196,13 @@ async function loadHouse(){
  host.replaceChildren()
  house=m.mount(host);update()
  }catch(e){
- host.innerHTML='<div><img src="work/house-1.webp" alt="Pool at dusk"><p>Live 3D needs WebGL 2. <a class="inklink" href="#architecture">Explore the photo tour</a></p></div>'
+ if(version!==token||!one('#pavilion').open)return
+ host.classList.add('still-house')
+ host.innerHTML='<div class="compare"><img src="pavilion-dusk.jpg" alt="Pavilion at dusk"><img src="pavilion.jpg" alt="Pavilion by day"><span aria-hidden="true">↔</span><input type="range" min="0" max="100" value="50" aria-label="Compare daylight and dusk"></div><p>Live 3D is unavailable here. Drag the divider to compare day and dusk.</p><a class="inklink" href="#architecture">Explore the photo tour ↗</a>'
+ const input=host.querySelector('input')
+ input.oninput=()=>input.parentElement.style.setProperty('--split',input.value+'%')
  settings.hidden=true
- host.querySelector('a').onclick=()=>one('#pavilion').close()
+ host.querySelector('a').onclick=()=>{filterWork('all');one('#pavilion').close()}
  }
 }
 function release(){version++;house?.dispose();house=null;host.replaceChildren()}
@@ -201,6 +217,18 @@ function print(){
 one('#printlab').oninput=print;print()
 function route(hash){
  const id=hash.slice(1)
+ if(id.startsWith('pavilion?')){
+  const params=new URLSearchParams(id.slice(9))
+  state={...defaults}
+  for(const key of ['time','finish','floor','view']){
+   const value=params.get(key)
+   if(all('#pavilion [data-'+key+']').some(b=>b.dataset[key]===value))state[key]=value
+  }
+  state.furnished=params.get('furnished')!=='false'
+  if(one('#pavilion').open)update()
+  else openStudio('pavilion')
+  return
+ }
  if(id==='arcade'){filterWork('all');one('#game').scrollIntoView();return}
  if(['pavilion','printlab','guide','reel','resources'].includes(id))openStudio(id)
  else if(id.startsWith('brief-'))showBrief(id.slice(6))
