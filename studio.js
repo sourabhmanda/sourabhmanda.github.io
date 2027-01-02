@@ -5,6 +5,7 @@ const menu=one('#menu'),nav=one('#smallnav'),brief=one('#brief'),planner=one('#p
 nav.innerHTML=one('header nav').innerHTML
 function toggle(open){nav.hidden=!open;menu.setAttribute('aria-expanded',open)}
 menu.onclick=()=>toggle(nav.hidden)
+matchMedia('(max-width:1000px)').addEventListener('change',()=>toggle(false))
 document.addEventListener('click',e=>{if(!nav.hidden&&!menu.contains(e.target))toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){toggle(false);menu.focus()}})
 function float(){one('.float').classList.toggle('visible',one('#work').getBoundingClientRect().top<0&&one('#contact').getBoundingClientRect().top>innerHeight)}
@@ -15,10 +16,10 @@ for(const dlg of all('.studio')){
 }
 function openStudio(id){
  const dlg=document.getElementById(id)
+ if(dlg.open)return
  dlg.showModal();dlg.scrollTop=0
  if(id==='reel'){const v=dlg.querySelector('video');if(!v.src)v.src='reel.mp4';v.play().catch(()=>{})}
  if(id==='pavilion')loadHouse()
- if(id==='arcade')import('./orbit.js').then(m=>{if(dlg.open)m.start(dlg)})
  if(id==='guide')one('#ask').focus()
 }
 all('[data-open]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.onclick=()=>openStudio(b.dataset.open)})
@@ -30,6 +31,21 @@ const money=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2})
 const now=new Date()
 due.min=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
 let draft='',look=''
+function validate(){
+ if(!rate.validity.valid)one('#rate-options').open=true
+ return planner.reportValidity()
+}
+function estimate(unit,qty,amount){
+ if(!units.validity.valid)return 'Choose a whole number from 1 to 500 for the quantity.'
+ if(!due.validity.valid)return 'Choose today or a later date.'
+ if(!budget.validity.valid)return 'Enter a budget from ₹1 to ₹99,99,99,999 in whole rupees.'
+ if(!rate.validity.valid)return 'Check your unit rate. Enter ₹1 to ₹9,99,99,999 in whole rupees, or leave it blank.'
+ if(!rate.value)return amount?money(amount/qty)+' per '+unit+' if split evenly. Final quote follows review.':'Add a budget to see your allowance per '+unit+'.'
+ const total=rate.valueAsNumber*qty
+ let summary=money(total)+' estimated at your rate of '+money(rate.value)+' per '+unit+'. '
+ if(amount)summary+=money(Math.abs(amount-total))+(amount>=total?' left in budget. ':' over budget. ')
+ return summary+'Final quote follows review.'
+}
 function plan(){
  const unit=scope[service.value],qty=units.valueAsNumber,amount=budget.valueAsNumber
  one('#unit-label').textContent=unit[0].toUpperCase()+unit.slice(1)+'s'
@@ -38,20 +54,20 @@ function plan(){
  one('#reference').hidden=!(look&&service.value==='architecture')
  one('#reference p').textContent=look
  const ready=planner.checkValidity()
- one('#estimate').textContent=!ready?'Check the quantity, date and budget.':rate.value?money(rate.valueAsNumber*qty)+' estimated at your rate of '+money(rate.value)+' per '+unit+'. '+(amount?money(Math.abs(amount-rate.valueAsNumber*qty))+(amount>=rate.valueAsNumber*qty?' left in budget. ':' over budget. '):'')+'Final quote follows review.':amount?money(amount/qty)+' per '+unit+' if split evenly. Final quote follows review.':'Add a budget to see your allowance per '+unit+'.'
+ one('#estimate').textContent=estimate(unit,qty,amount)
  draft=['Hi Sourabh, I’d like a quote for '+service.selectedOptions[0].textContent+'.',qty+' '+unit+(qty===1?'':'s'),due.value?'Target date: '+due.value:'',amount?'Budget: '+money(amount):'',rate.value?'My reference estimate: '+money(rate.value*qty)+' at '+money(rate.value)+' per '+unit:'',service.value==='architecture'?look:'',notes.value.trim()].filter(Boolean).join('\n')
  const body=encodeURIComponent(draft)
  for(const [id,url] of [['#send-wa','https://wa.me/919652539966?text='+body],['#send-mail','mailto:sourabh.manda24@gmail.com?subject=Project%20enquiry&body='+body]]){
  const a=one(id)
- if(ready)a.href=url;else a.removeAttribute('href')
- a.setAttribute('aria-disabled',!ready)
- a.onclick=()=>planner.reportValidity()
+ a.href=ready?url:'#estimate'
+ a.setAttribute('aria-describedby','estimate')
+ a.onclick=e=>{if(!validate())e.preventDefault()}
  }
 }
 one('#clear-look').onclick=()=>{look='';plan()}
  service.onchange=()=>{rate.value='';plan()}
  planner.oninput=plan;planner.onsubmit=e=>e.preventDefault()
-one('#copy-brief').onclick=async()=>{if(!planner.reportValidity())return;try{await navigator.clipboard.writeText(draft);one('#copy-brief').textContent='Copied'}catch{prompt('Copy your brief',draft)}}
+one('#copy-brief').onclick=async()=>{if(!validate())return;try{await navigator.clipboard.writeText(draft);one('#copy-brief').textContent='Copied'}catch{prompt('Copy your brief',draft)}}
 function showBrief(key){
  if(Object.hasOwn(scope,key)&&key!==service.value){service.value=key;rate.value=''}
  plan();openStudio('brief')
@@ -91,14 +107,14 @@ const examples=[
  'get in touch|send a message|social media links|phone number|talk directly|contact details|call sourabh|write an email',
  'download artwork|commercial licence|vector file|free graphics|digital assets|svg prints',
  'how long does it take|when can we start|turnaround time|how soon|schedule',
- 'play mini game|flight simulator|orbit run|meteor storm|browser arcade|collect crystals',
+ 'play in browser|online game|play nebula swarm|launch game|browser version|play now',
  'download portfolio pdf|save portfolio|offline portfolio|brochure|resume',
  'coffee shop|cafe concept|café layout',
  'timber cabin|wooden cabin|cottage',
  'city street kit|modular buildings|cityscape'
 ]
 answers.push(
- ['orbit arcade meteor crystals','Orbit Run is a 45-second browser game. Drag or use your arrow keys to collect crystals and dodge rocks.','#arcade','Launch Orbit Run'],
+ ['browser online launch arcade','Fly the full Nebula Swarm campaign on the game’s own website.','https://sourabhtibbu.github.io/','Play Nebula Swarm'],
  ['pdf brochure resume','Download a six-page selection of projects with links to the live work.','Sourabh-Manda.pdf','Portfolio PDF'],
  ['café cafe coffee','Explore the café concept from the counter to the exterior.','coffee-shop/','See Coffee Shop'],
  ['cabin timber','Compare interior views with a cutaway of the cabin.','timber-cabin/','See Timber Cabin'],
@@ -140,7 +156,7 @@ function answer(q){
  for(const [,[text,url,label]] of hits.slice(0,2)){
  const link=document.createElement('a')
  link.href=url;link.textContent=label+' ↗';link.className='inklink'
- link.onclick=e=>{one('#guide').close();if(url.startsWith('#brief-')||['#pavilion','#printlab','#arcade'].includes(url)){e.preventDefault();route(url)}else if(url.startsWith('#'))filterWork('all')}
+ link.onclick=e=>{one('#guide').close();if(url.startsWith('#brief-')||['#pavilion','#printlab'].includes(url)){e.preventDefault();route(url)}else if(url.startsWith('#'))filterWork('all')}
  out.append(document.createTextNode(text),link)
  }
 }
@@ -185,7 +201,8 @@ function print(){
 one('#printlab').oninput=print;print()
 function route(hash){
  const id=hash.slice(1)
- if(['pavilion','printlab','arcade','guide','reel','resources'].includes(id))openStudio(id)
+ if(id==='arcade'){filterWork('all');one('#game').scrollIntoView();return}
+ if(['pavilion','printlab','guide','reel','resources'].includes(id))openStudio(id)
  else if(id.startsWith('brief-'))showBrief(id.slice(6))
  else if(['street','cafe','cabin','house'].includes(id)){
  filterWork('all');one('#architecture').scrollIntoView();one('[data-model="'+id+'"]').click()
