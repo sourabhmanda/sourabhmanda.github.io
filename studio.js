@@ -1,0 +1,195 @@
+(()=>{
+'use strict'
+const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const menu=one('#menu'),nav=one('#smallnav'),brief=one('#brief'),planner=one('#planner')
+nav.innerHTML=one('header nav').innerHTML
+function toggle(open){nav.hidden=!open;menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(nav.hidden)
+document.addEventListener('click',e=>{if(!nav.hidden&&!menu.contains(e.target))toggle(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){toggle(false);menu.focus()}})
+function float(){one('.float').classList.toggle('visible',one('#work').getBoundingClientRect().top<0&&one('#contact').getBoundingClientRect().top>innerHeight)}
+addEventListener('scroll',float,{passive:true});float()
+for(const dlg of all('.studio')){
+ dlg.querySelector('.x').onclick=()=>dlg.close()
+ dlg.onclick=e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}}
+}
+function openStudio(id){
+ const dlg=document.getElementById(id)
+ dlg.showModal();dlg.scrollTop=0
+ if(id==='reel'){const v=dlg.querySelector('video');if(!v.src)v.src='reel.mp4';v.play().catch(()=>{})}
+ if(id==='pavilion')loadHouse()
+ if(id==='arcade')import('./orbit.js').then(m=>{if(dlg.open)m.start(dlg)})
+ if(id==='guide')one('#ask').focus()
+}
+all('[data-open]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.onclick=()=>openStudio(b.dataset.open)})
+one('#reel').onclose=()=>{const v=one('#reel video');v.pause();v.currentTime=0}
+const service=one('#service'),units=one('#units'),budget=one('#budget'),due=one('#due'),notes=one('#notes')
+const scope={websites:'page',game:'level',architecture:'view',animation:'scene'}
+const rate=one('#rate')
+const money=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2})
+const now=new Date()
+due.min=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+let draft='',look=''
+function plan(){
+ const unit=scope[service.value],qty=units.valueAsNumber,amount=budget.valueAsNumber
+ one('#unit-label').textContent=unit[0].toUpperCase()+unit.slice(1)+'s'
+ one('#copy-brief').textContent='Copy brief'
+ one('#rate-label').textContent='Your reference rate per '+unit+' in ₹'
+ one('#reference').hidden=!(look&&service.value==='architecture')
+ one('#reference p').textContent=look
+ const ready=planner.checkValidity()
+ one('#estimate').textContent=!ready?'Check the quantity, date and budget.':rate.value?money(rate.valueAsNumber*qty)+' estimated at your rate of '+money(rate.value)+' per '+unit+'. '+(amount?money(Math.abs(amount-rate.valueAsNumber*qty))+(amount>=rate.valueAsNumber*qty?' left in budget. ':' over budget. '):'')+'Final quote follows review.':amount?money(amount/qty)+' per '+unit+' if split evenly. Final quote follows review.':'Add a budget to see your allowance per '+unit+'.'
+ draft=['Hi Sourabh, I’d like a quote for '+service.selectedOptions[0].textContent+'.',qty+' '+unit+(qty===1?'':'s'),due.value?'Target date: '+due.value:'',amount?'Budget: '+money(amount):'',rate.value?'My reference estimate: '+money(rate.value*qty)+' at '+money(rate.value)+' per '+unit:'',service.value==='architecture'?look:'',notes.value.trim()].filter(Boolean).join('\n')
+ const body=encodeURIComponent(draft)
+ for(const [id,url] of [['#send-wa','https://wa.me/919652539966?text='+body],['#send-mail','mailto:sourabh.manda24@gmail.com?subject=Project%20enquiry&body='+body]]){
+ const a=one(id)
+ if(ready)a.href=url;else a.removeAttribute('href')
+ a.setAttribute('aria-disabled',!ready)
+ a.onclick=()=>planner.reportValidity()
+ }
+}
+one('#clear-look').onclick=()=>{look='';plan()}
+ service.onchange=()=>{rate.value='';plan()}
+ planner.oninput=plan;planner.onsubmit=e=>e.preventDefault()
+one('#copy-brief').onclick=async()=>{if(!planner.reportValidity())return;try{await navigator.clipboard.writeText(draft);one('#copy-brief').textContent='Copied'}catch{prompt('Copy your brief',draft)}}
+function showBrief(key){
+ if(Object.hasOwn(scope,key)&&key!==service.value){service.value=key;rate.value=''}
+ plan();openStudio('brief')
+}
+all('[data-brief]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.onclick=()=>{
+ if(b.closest('#resources'))one('#resources').close()
+ if(b.closest('#pavilion')){
+ look='Pavilion reference: '+[state.finish,state.time,state.floor+' floor selection',state.view+' view',state.furnished?'furnished':'unfurnished'].join(', ')
+ one('#pavilion').close()
+
+ }
+ showBrief(b.dataset.brief)
+}})
+const answers=[
+ ['bike bicycle height downhill gryke suspension rider frame cycle','GRYKE lets you compress a downhill bike’s suspension and check frame fit by height.','gryke/','Explore GRYKE'],
+ ['sangtaaq interiors renovation before after studio divider five homes','Sangtaaq is an interiors demo with a renovation slider and five homes arranged by time of day.','sangtaaq/','See Sangtaaq'],
+ ['price prices pricing quote estimate fees cost much budget rate rates charges hire pay payment rupees afford costing','Plan a budget by page, level, view or scene. Sourabh quotes after reviewing your scope.','#brief-websites','Build a brief'],
+ ['architecture architectural visualization house plan plans 3d tours pool home exterior render furnished floor architect model property','Explore furnished plans and room views. For live materials, lighting and floor controls, open Pavilion.','#pavilion','Try Pavilion'],
+ ['game games gaming shooter android windows nebula swarm play download bosses','Nebula Swarm has 100 levels and runs on Android and Windows. Find both store links and the trailer in the showcase.','#game','View the game'],
+ ['websites website development sites site portfolio web ecommerce landing','Explore two demos or plan the pages for your own website.','#websites','See website demos'],
+ ['tutorials tutorial learn editing animation captions video youtube minutemastery shorts','MinuteMastery covers one editing technique per Short, including timing captions with Whisper.','minutemastery/','See MinuteMastery'],
+ ['about who location located where skills tools india sourabh manda developer','Sourabh is a creative developer and 3D designer in India. His work spans web, games, architecture and tutorials.','#about','Meet Sourabh'],
+ ['email contact whatsapp connect instagram call phone reach chat talk touch connect enquire','Send Sourabh your project details by email or WhatsApp, or save his contact card.','#contact','Contact Sourabh'],
+ ['svg vector print art illustration wallpaper free loop press','Create a geometric print and save the SVG for personal or commercial use.','#printlab','Make a print'],
+ ['time timeline fast delivery deadline days long weeks','Timing depends on scope. Add your preferred date to the brief and ask Sourabh to confirm availability.','#brief-websites','Plan a project']]
+// Local nearest-neighbour intent model. Train from short examples and approved topic names.
+// Character trigrams let the guide recognise inflections and minor spelling errors.
+const examples=[
+ 'check frame fit|compress the suspension|downhill bike|cycle size|bicycle demo',
+ 'daylight interiors|home renovation|before after slider|interior studio',
+ 'how much will it cost|what will i pay|what are your rates|how to hire you|send a quotation|price range|project pricing',
+ 'floor plan|see inside a house|virtual tour|3d renders|building visualisation|pavilion|change room materials|pool house',
+ 'mobile game|where can i play|android app|space shooter|windows download|nebula swarm',
+ 'make a website|need a web developer|online store|business landing page|build an online portfolio|web design',
+ 'learn video editing|gemini script|whisper captions|how to use whisper|youtube channel|animated shorts|video production',
+ 'tell me about sourabh|where are you based|what can you do|technical skills|technology stack|experience|who built this|biography',
+ 'get in touch|send a message|social media links|phone number|talk directly|contact details|call sourabh|write an email',
+ 'download artwork|commercial licence|vector file|free graphics|digital assets|svg prints',
+ 'how long does it take|when can we start|turnaround time|how soon|schedule',
+ 'play mini game|flight simulator|orbit run|meteor storm|browser arcade|collect crystals',
+ 'download portfolio pdf|save portfolio|offline portfolio|brochure|resume',
+ 'coffee shop|cafe concept|café layout',
+ 'timber cabin|wooden cabin|cottage',
+ 'city street kit|modular buildings|cityscape'
+]
+answers.push(
+ ['orbit arcade meteor crystals','Orbit Run is a 45-second browser game. Drag or use your arrow keys to collect crystals and dodge rocks.','#arcade','Launch Orbit Run'],
+ ['pdf brochure resume','Download a six-page selection of projects with links to the live work.','Sourabh-Manda.pdf','Portfolio PDF'],
+ ['café cafe coffee','Explore the café concept from the counter to the exterior.','coffee-shop/','See Coffee Shop'],
+ ['cabin timber','Compare interior views with a cutaway of the cabin.','timber-cabin/','See Timber Cabin'],
+ ['street kit modular','The City Street Kit includes 246 parts and ten assembled buildings.','city-street-kit/','See City Street Kit'])
+const vector=text=>{
+ const features=new Map()
+ for(const word of text.toLowerCase().match(/[a-z0-9é]+/g)||[]){
+ if(/^(i|a|an|you|your|the|to|in|on|at|my|and|for|do|does|of|that|is|can|me|how|what|are|it|will|he|get|this|please|tell|about|where|make|use|would|like|want|need|with|see|could|have|give|show)$/.test(word))continue
+ features.set(word,2)
+ const s=' '+word+' '
+ for(let i=0;i<s.length-2;i++)features.set('~'+s.slice(i,i+3),1)
+ }
+ const length=Math.hypot(...features.values())||1
+ for(const [k,n] of features)features.set(k,n/length)
+ return features
+}
+const corpus=answers.map(([tokens],i)=>[...examples[i].split('|'),...tokens.split(' ')].map(vector))
+function classify(q){
+ const query=vector(q)
+ return answers.map(([, ...result],i)=>{
+ const scores=corpus[i].map(sample=>{
+ let score=0
+ for(const [k,v] of sample)score+=v*(query.get(k)||0)
+ return score
+ }).sort((a,b)=>b-a)
+ return [scores[0]+scores[1]*.18,result]
+ }).filter(([s])=>s>.34).sort((a,b)=>b[0]-a[0])
+}
+function answer(q){
+ const hits=classify(q),out=one('#answer')
+ out.replaceChildren()
+
+ if(hits.length){
+ const category=hits.map(h=>h[1][1]).find(x=>['#pavilion','#game','minutemastery/','gryke/','sangtaaq/','#websites'].includes(x))
+ const key={'#pavilion':'architecture','#game':'game','minutemastery/':'animation'}[category]||'websites'
+ for(const [,a] of hits)if(a[1]==='#brief-websites')a[1]='#brief-'+key
+ }
+ if(!hits.length)hits.push([0,['I couldn’t match that question. Try a project name or ask Sourabh directly.','#contact','Contact Sourabh']])
+ for(const [,[text,url,label]] of hits.slice(0,2)){
+ const link=document.createElement('a')
+ link.href=url;link.textContent=label+' ↗';link.className='inklink'
+ link.onclick=e=>{one('#guide').close();if(url.startsWith('#brief-')||['#pavilion','#printlab','#arcade'].includes(url)){e.preventDefault();route(url)}else if(url.startsWith('#'))filterWork('all')}
+ out.append(document.createTextNode(text),link)
+ }
+}
+one('#question').onsubmit=e=>{e.preventDefault();answer(one('#ask').value)}
+all('#guide .case-links button').forEach(b=>b.onclick=()=>{one('#ask').value=b.textContent;answer(b.textContent)})
+const defaults={time:'day',finish:'oak',floor:'all',view:'pool',furnished:true}
+let state={...defaults},house,version=0
+const host=one('#model'),settings=one('.settings')
+function update(){
+ for(const key of ['time','finish','floor','view'])for(const b of settings.querySelectorAll('[data-'+key+']')){
+ b.setAttribute('aria-pressed',state[key]===b.dataset[key])
+ b.onclick=()=>{state[key]=b.dataset[key];update()}
+ }
+ one('#furnish').checked=state.furnished
+ house?.set({...state})
+}
+one('#furnish').onchange=e=>{state.furnished=e.target.checked;update()}
+async function loadHouse(){
+ const token=++version
+ settings.hidden=false
+ host.textContent='Building the model…'
+ try{
+ const m=await import('./pavilion.js')
+ if(version!==token||!one('#pavilion').open)return
+ host.replaceChildren()
+ house=m.mount(host);update()
+ }catch(e){
+ host.innerHTML='<div><img src="work/house-1.webp" alt="Pool at dusk"><p>Live 3D needs WebGL 2. <a class="inklink" href="#architecture">Explore the photo tour</a></p></div>'
+ settings.hidden=true
+ host.querySelector('a').onclick=()=>one('#pavilion').close()
+ }
+}
+function release(){version++;house?.dispose();house=null;host.replaceChildren()}
+one('#pavilion').onclose=release
+one('#reset-house').onclick=()=>{release();state={...defaults};loadHouse()}
+function print(){
+ const loops=+one('#loops').value,angle=+one('#twist').value
+ const paths=Array.from({length:loops},(_,i)=>'<ellipse cx="300" cy="300" rx="'+(255-i*158/loops)+'" ry="'+(93+i*54/loops)+'" transform="rotate('+angle*i+' 300 300)"/>').join('')
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="1200" height="1200"><rect width="600" height="600" fill="#f2f3ff" stroke="none"/><g fill="none" stroke="'+one('#colour').value+'" stroke-width="3">'+paths+'</g></svg>'
+ one('#poster').innerHTML=svg;one('#download').href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+}
+one('#printlab').oninput=print;print()
+function route(hash){
+ const id=hash.slice(1)
+ if(['pavilion','printlab','arcade','guide','reel','resources'].includes(id))openStudio(id)
+ else if(id.startsWith('brief-'))showBrief(id.slice(6))
+ else if(['street','cafe','cabin','house'].includes(id)){
+ filterWork('all');one('#architecture').scrollIntoView();one('[data-model="'+id+'"]').click()
+ }
+}
+route(location.hash);addEventListener('hashchange',()=>route(location.hash))
+})()

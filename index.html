@@ -5,8 +5,11 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://sourabhmanda.github.io/">
-<title>Sourabh Manda — Portfolio &amp; Contact</title>
-<meta name="description" content="Play Nebula Swarm and explore Sourabh Manda’s websites, 3D architecture and animated tutorials. Get in touch or save a contact card.">
+<title>Sourabh Manda · Creative developer and 3D designer</title>
+<meta name="description" content="Play a space game, explore an interactive house and try two web demos. Work with Sourabh on websites, 3D concepts, games and animation.">
+<meta property="og:title" content="Sourabh Manda · Creative developer and 3D designer"><meta property="og:type" content="website">
+<meta property="og:description" content="Play a space game, explore an interactive house and try two web demos. Work with Sourabh on websites, 3D concepts, games and animation."><meta property="og:image" content="https://sourabhmanda.github.io/cover.jpg">
+<meta property="og:url" content="https://sourabhmanda.github.io/"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.getItem('sm-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
@@ -14,7 +17,7 @@
 <link rel="stylesheet" href="tour.css">
 <link rel="stylesheet" href="effects.css">
 <link rel="stylesheet" href="minute.css">
-</head>
+<link rel="stylesheet" href="studio.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sourabh Manda","url":"https://sourabhmanda.github.io/","jobTitle":"Creative developer and 3D designer","sameAs":["https://www.instagram.com/aiwithsourabh/","https://www.youtube.com/@MinuteMasteryAI"],"knowsAbout":["Web development","Architectural visualization","Game development","Animation"]}</script></head>
 <body id="home">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="save" viewBox="0 0 24 24"><rect x="3" y="3" width="16" height="18" rx="3"/><circle cx="11" cy="9" r="2.4"/><path d="M6.8 17c.3-4.5 8.1-4.5 8.4 0M19 8h2m-2 5h2"/></symbol>
@@ -34,8 +37,8 @@
 <div class="mast">
 <div class="wrap">
 <header>
-<a class="signature" href="#home" aria-label="Sourabh Manda home">SM<span>.</span></a>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#game">Nebula Swarm</a><a href="#contact">Contact</a></nav>
+<a class="signature" href="#home" aria-label="SM. Sourabh Manda home">SM<span>.</span></a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#lab">Playground</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button id="menu" aria-expanded="false" aria-controls="smallnav">Menu ☰</button><div id="smallnav" hidden></div>
 <div class="utilities">
 <button id="motion-toggle" type="button" aria-label="Pause motion"></button>
 <button id="theme" aria-label="Switch to dark mode"><svg><use href="#moon"/></svg></button>
@@ -50,15 +53,12 @@
 <div class="words">
 <div class="meta"><svg><use href="#globe"/></svg>India <span></span> <time id="ist">IST</time></div>
 <h1><span>Sourabh</span><br><em>Manda</em><b>.</b></h1>
-<p>I build <a href="#game">games</a>, design <a href="#websites">websites</a> and create <a href="#architecture">3D architectural models</a>.</p>
-<div class="hire">
-<p>For architects, builders and interior designers, I create 3D exterior views and furnished floor plans.</p>
-<a class="pill quote" href="https://wa.me/919652539966?text=Hi%20Sourabh%2C%20I%E2%80%99d%20like%20a%20quote%20for%20a%203D%20exterior%20view%20or%20furnished%20floor%20plan.%20Can%20we%20discuss%20my%20project%3F" target="_blank" rel="noopener noreferrer">Get a quote</a>
-</div>
-<div class="quick">
-<a class="pill blue" href="https://wa.me/919652539966?text=Hi%20Sourabh%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer"><svg><use href="#chat"/></svg>Chat on WhatsApp</a>
+<p>I build <a href="#game">games</a>, design <a href="#websites">websites</a> and turn floor plans into <a href="#architecture">spaces you can explore</a>.</p>
+<div class="quick"><button class="pill blue" data-brief>Start a project ↗</button><button class="show" data-open="reel"><svg><use href="#play"/></svg>Watch reel</button></div>
+<div class="direct">
+<a class="direct-message" href="https://wa.me/919652539966?text=Hi%20Sourabh%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer"><svg><use href="#chat"/></svg>WhatsApp</a>
 <a class="instagram" href="https://www.instagram.com/aiwithsourabh/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @aiwithsourabh" title="@aiwithsourabh"><svg><use href="#insta"/></svg><span>Instagram</span></a>
-<a class="email-link" aria-label="Email Sourabh" title="Email Sourabh" href="mailto:sourabh.manda24@gmail.com"><svg><use href="#mail"/></svg><span>Email me</span></a>
+<a class="email-link" aria-label="Email Sourabh Manda" title="Email Sourabh" href="mailto:sourabh.manda24@gmail.com"><svg><use href="#mail"/></svg><span>Email</span></a>
 </div>
 </div>
 <div class="art" aria-hidden="true"><div class="knot-live extra"></div>
@@ -92,13 +92,13 @@
 <div class="feature">
 <div class="scene">
 <img src="assets/nebula.webp" alt="A starfighter dodges the Inferno Tyrant’s beam in Nebula Swarm" width="1680" height="945">
-<button id="watch" aria-haspopup="dialog" aria-label="Watch Nebula Swarm trailer, 27 seconds"><svg><use href="#play"/></svg>Watch trailer <span>0:27</span></button>
+<button id="watch" aria-haspopup="dialog"><svg><use href="#play"/></svg>Watch trailer <span>0:27</span></button>
 </div>
 <div class="game-copy">
 <div class="eyebrow"><svg><use href="#pad"/></svg>Game development</div>
 <h3 id="gameTitle">Nebula Swarm</h3>
 <p>A 3D space shooter I built for Android and Windows. Fly through 100 levels and take on a giant boss every fifth level.</p>
-<div class="stores">
+<div class="case-links"><a class="inklink" href="nebula-swarm/">Nebula Swarm case study ↗</a><button class="inklink" data-open="arcade">Play a mini game →</button></div><div class="stores">
 <a href="https://play.google.com/store/apps/details?id=io.github.sourabhtibbu.nebulaswarm" target="_blank" rel="noopener noreferrer" aria-label="Get Nebula Swarm on Google Play">
 <svg viewBox="0 0 24 26" stroke="none" aria-hidden="true"><path d="M2 1 14 13 2 25Q1 24.6 1 23V3Q1 1.4 2 1" fill="#38a9ff"/><path d="M2 1q1-1 3 0l13 8-4 4" fill="#34a853"/><path d="M2 25q1 1 3 0l13-8-4-4" fill="#ea4335"/><path d="m14 13 4-4 4.7 2.8q1.6 1.2 0 2.4L18 17Z" fill="#fbbc04"/></svg>Google Play</a>
 <a href="https://apps.microsoft.com/detail/9NZNV295VCJV" target="_blank" rel="noopener noreferrer" aria-label="Get Nebula Swarm on the Microsoft Store">
@@ -140,24 +140,24 @@
 <h3 class="discipline" id="webTitle">Website demos</h3>
 <div class="demos">
 <div>
-<a class="project-link" target="_blank" rel="noopener noreferrer" href="https://sourabhtibbu.github.io/sangtaaq-signature/" aria-label="View Sangtaaq demo in a new tab">
+<a class="project-link" target="_blank" rel="noopener noreferrer" href="https://sourabhtibbu.github.io/sangtaaq-signature/">
 <div class="demo-reel"><img src="work/sangtaaq.webp" width="1440" height="900" loading="lazy" alt="Burgundy studio homepage with pendant lights framed by an arch"><video data-film="assets/sangtaaq.mp4" preload="none" playsinline muted aria-hidden="true" tabindex="-1" disablepictureinpicture></video></div>
 <div class="caption"><h4>Sangtaaq</h4><span class="action"><svg aria-hidden="true"><use href="#globe"/></svg>View demo</span></div>
 </a>
-<p>Five homes arranged by time of day for a fictional interiors studio. Drag a divider to compare a room before and after renovation.</p>
+<p>Five homes arranged by time of day for a fictional interiors studio. Drag a divider to compare a room before and after renovation.</p><a class="inklink" href="sangtaaq/">Sangtaaq case study ↗</a>
 </div>
 <div>
-<a class="project-link" target="_blank" rel="noopener noreferrer" href="https://sourabhtibbu.github.io/gryke-demo/" aria-label="View GRYKE demo in a new tab">
+<a class="project-link" target="_blank" rel="noopener noreferrer" href="https://sourabhtibbu.github.io/gryke-demo/">
 <div class="demo-reel"><img src="work/gryke.webp" width="1440" height="900" loading="lazy" alt="Downhill rider on a rocky slope beside the GRYKE headline"><video data-film="assets/gryke.mp4" preload="none" playsinline muted aria-hidden="true" tabindex="-1" disablepictureinpicture></video></div>
 <div class="caption"><h4>GRYKE</h4><span class="action"><svg aria-hidden="true"><use href="#globe"/></svg>View demo</span></div>
 </a>
-<p>A downhill bike demo that lets riders compress the suspension and see how the frame fits their height.</p>
+<p>A downhill bike demo that lets riders compress the suspension and see how the frame fits their height.</p><a class="inklink" href="gryke/">GRYKE case study ↗</a>
 </div>
 </div>
 </section>
 <section id="architecture" aria-labelledby="archTitle">
 <div class="drafting extra" aria-hidden="true"></div>
-<div id="tour">
+<div class="case-links archlinks"><button data-open="pavilion" class="pill blue">Design a 3D house ↗</button><a class="inklink" href="house-with-pool/">House with Pool case study ↗</a></div><div id="tour">
 <div class="tour-title"><h3 id="archTitle">Inside the <em>spaces.</em></h3><div id="tour-tabs" role="group" aria-label="Architectural project"></div></div>
 <div class="tour-layout">
 <div class="stage" id="tour-stage" tabindex="0" role="group" aria-label="Architectural tour. Use the left and right arrow keys to change views.">
@@ -201,13 +201,13 @@
 <span class="action"><svg aria-hidden="true"><use href="#photos"/></svg>View gallery <span>(9)</span></span>
 </button>
 </div>
-<p class="made-with">These are concept designs I produced with AI-assisted tools. They are for presentation, not for construction or permits.</p>
+<p class="made-with">These are concept designs I produced with AI-assisted tools. They are for presentation, not for construction or permits.</p><div class="case-links"><a class="inklink" href="city-street-kit/">City Street Kit case study ↗</a><a class="inklink" href="coffee-shop/">Coffee Shop case study ↗</a><a class="inklink" href="timber-cabin/">Timber Cabin case study ↗</a></div>
 </section>
 <section id="animation" aria-labelledby="animationTitle">
 <div class="mastery-head">
 <h3 class="discipline" id="animationTitle">Educational animation</h3>
 <div class="choice" role="group" aria-label="Select MinuteMastery artwork">
-  <button type="button" aria-controls="mastery-images" data-image="project.png" aria-pressed="true">Episode artwork</button>
+  <button type="button" aria-controls="mastery-images" data-image="project.webp" aria-pressed="true">Episode artwork</button>
   <button type="button" aria-controls="mastery-images" data-image="identity.png" aria-pressed="false">Channel banner</button>
 </div>
 </div>
@@ -218,8 +218,8 @@
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
     </button>
     <div class="episode-frame">
-      <img id="media" src="project.png" loading="lazy" width="1920" height="1080" alt="MinuteMastery episode artwork, Gemini AI Video in 4 Steps">
-      <button type="button" class="creator-portrait" aria-label="View Sourabh’s avatar full size" aria-haspopup="dialog"><span class="creator-crop"><img src="assets/creator.png" width="1254" height="1254" loading="lazy" alt="Sourabh’s illustrated avatar in the clapperboard" draggable="false"></span>
+      <img id="media" src="project.webp" loading="lazy" width="1920" height="1080" alt="MinuteMastery episode artwork, Gemini AI Video in 4 Steps">
+      <button type="button" class="creator-portrait" aria-label="View Sourabh’s avatar full size" aria-haspopup="dialog"><span class="creator-crop"><img src="assets/creator.webp" width="1254" height="1254" loading="lazy" alt="Sourabh’s illustrated avatar in the clapperboard" draggable="false"></span>
         <svg class="creator-play" aria-hidden="true" viewBox="0 0 64 64">
          <defs><linearGradient id="gold-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8ae"/><stop offset=".5" stop-color="#ffe327"/><stop offset="1" stop-color="#ffa500"/></linearGradient></defs>
          <path transform="translate(1.5 4)" d="M12 13Q12 4 21 9L54 27Q63 32 54 37L21 55Q12 60 12 51Z" stroke="#141434" stroke-width="6" fill="#a84a00"/>
@@ -227,7 +227,7 @@
         </svg>
       </button>
     </div>
-    <div class="brand-strip"><img src="assets/channel-banner.png" loading="lazy" alt="MinuteMastery channel banner. AI for creators. One minute at a time." width="2560" height="1440"></div>
+    <div class="brand-strip"><img src="assets/channel-banner.webp" loading="lazy" alt="MinuteMastery channel banner. AI for creators. One minute at a time." width="2560" height="1440"></div>
   </div>
   <dialog id="art-viewer" aria-label="MinuteMastery artwork">
     <div class="art-bar">
@@ -247,11 +247,42 @@
 <div class="detail"><h4>MinuteMastery</h4>
 <p>I teach one video editing technique at a time through animated YouTube Shorts.</p>
 <p>In the first episode, I show how to turn a Gemini script into a video with captions timed in Whisper.</p>
-<a class="pill blue" href="https://www.youtube.com/@MinuteMasteryAI" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4"/><path fill="currentColor" d="m10 9 5 3-5 3z"/></svg>View channel</a></div>
+<a class="pill blue" href="https://www.youtube.com/@MinuteMasteryAI" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4"/><path fill="currentColor" d="m10 9 5 3-5 3z"/></svg>View channel</a><a class="inklink" href="minutemastery/">MinuteMastery case study ↗</a></div>
 </article>
 </section>
 </div>
 </section>
+<section id="lab" class="wrap block">
+<h2>Creative <em>playground.</em></h2>
+<div class="experiments"><button data-open="pavilion"><img src="pavilion.jpg" alt="" loading="lazy" width="800" height="600"><strong>Pavilion<span>↗</span></strong>Change the light, materials and floor of a miniature home.</button><button data-open="arcade"><img src="orbit.jpg" alt="" loading="lazy" width="800" height="600"><strong>Orbit Run<span>↗</span></strong>Pilot a ship through a 45-second meteor storm.</button><button data-open="printlab"><img src="print.jpg" alt="" loading="lazy" width="800" height="600"><strong>Loop press<span>↗</span></strong>Draw a geometric print and take home the vector file.</button></div>
+<div class="resources-row"><p>Six editable prints for your next project.</p><button class="inklink" data-open="resources">Free vector collection ↓</button></div></section>
+<section id="services" class="wrap block columns"><div><h2>Work <em>with me.</em></h2><p>Choose a service to plan your budget and put together a project brief.</p><button data-open="guide" class="inklink">Ask the portfolio guide ↗</button></div>
+<div><div class="offer"><button data-brief="websites">Websites<span>↗</span></button><p>A portfolio, a product demo or a home for your studio.</p><a class="inklink" href="sangtaaq/">See Sangtaaq</a></div><div class="offer"><button data-brief="architecture">3D visualization<span>↗</span></button><p>Exterior views, furnished plans and interactive concept presentations.</p><a class="inklink" href="house-with-pool/">See House with Pool</a></div><div class="offer"><button data-brief="game">Games<span>↗</span></button><p>A playable prototype to test a mechanic, a level or a control scheme.</p><a class="inklink" href="nebula-swarm/">See Nebula Swarm</a></div><div class="offer"><button data-brief="animation">Animation<span>↗</span></button><p>A short tutorial with visual steps and timed captions.</p><a class="inklink" href="minutemastery/">See MinuteMastery</a></div></div></section>
+<section id="about" class="wrap block columns"><div><h2>About <em>me.</em></h2><img class="portrait" src="assets/creator.webp" loading="lazy" alt="Illustration of Sourabh" width="1254" height="1254"></div>
+<div class="bio"><h3>I’m Sourabh, a creative developer and 3D designer based in India.</h3><p>I like making things you can try for yourself. On one site, you can compress a bike’s suspension. On another, you can walk from a floor plan into the living room.</p><p>I also make animated editing tutorials for MinuteMastery.</p>
+<h4>Skills and tools</h4><p>HTML, CSS and JavaScript for the web. Three.js for 3D interactions. Gemini and Whisper for scripting and captions.</p>
+<a class="pill blue" download href="Sourabh-Manda.pdf">Download portfolio PDF ↓</a></div></section>
+<section id="faq" class="wrap block columns"><div><h2>Common <em>questions.</em></h2></div><div>
+<details><summary>What should I send for a quote?</summary><p>Share your goal, a reference you like, the number of pages, views or scenes, and your target date. For a house, include a sketch or plan if you have one.</p><button class="inklink" data-brief>Build a project brief ↗</button></details>
+<details><summary>How much will it cost?</summary><p>Scope, detail and timing affect the price. The planner splits your budget across deliverables. I’ll review the brief before quoting.</p></details>
+<details><summary>Can I build from these plans?</summary><p>These AI-assisted concepts help you compare layouts and finishes. Ask your architect for technical drawings and permits.</p></details>
+<details><summary>Where can I play Nebula Swarm?</summary><p>Find Android and Windows downloads in the <a class="inklink" href="#game">game showcase</a>. Orbit Run is a separate browser mini game.</p></details>
+<details><summary>Can I use a Loop press print?</summary><p>Yes. Download your design as an SVG for personal or commercial projects. You can edit the colours and shapes in a vector editor.</p></details>
+</div></section>
+<button class="float" data-brief>Start a project ↗</button>
+<dialog class="studio" id="resources" aria-labelledby="kit-title"><div class="bar"><h2 id="kit-title">Loop collection</h2><button class="x" aria-label="Close collection">×</button></div><img src="collection.svg" alt="Six abstract prints with looping lines in blue, orange, green, purple and coral" loading="lazy"><p>Six editable SVG prints for personal and commercial projects. No credit required.</p><a class="pill blue" href="Loop-Collection.zip" download>Download all six · ZIP ↓</a><button class="inklink" data-brief="animation">Request a custom animation ↗</button></dialog>
+<dialog id="brief" class="studio" aria-labelledby="briefTitle"><div class="bar"><h2 id="briefTitle">Plan a project</h2><button class="x" aria-label="Close Plan a project">×</button></div><form id="planner"><label>Service<select id="service"><option value="websites">Websites</option><option value="architecture">3D visualization</option><option value="game">Games</option><option value="animation">Animation</option></select></label>
+<div class="duo"><label><span id="unit-label">Pages</span><input type="number" min="1" max="500" value="1" id="units" required></label><label>Target date<input type="date" id="due"></label></div>
+<label>Total budget in ₹ (optional)<input id="budget" type="number" min="1" max="999999999" placeholder="To be discussed"></label>
+<details id="rate-options"><summary>Estimate from a unit rate</summary><label><span id="rate-label">Your rate per page in ₹</span><input id="rate" type="number" min="1" max="99999999" placeholder="Enter a reference rate"></label></details><output id="estimate"></output>
+<div id="reference" hidden><p></p><button type="button" id="clear-look" class="inklink">Remove reference</button></div><label>What do you have in mind?<textarea id="notes" maxlength="420" placeholder="Your goal, references and must-haves"></textarea></label>
+<p>Review your draft in WhatsApp or email before sending.</p>
+<div class="case-links"><a class="pill blue" id="send-wa" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a class="inklink" id="send-mail">Email ↗</a><button type="button" class="inklink" id="copy-brief">Copy brief</button></div></form></dialog>
+<dialog id="guide" class="studio" aria-labelledby="guideTitle"><div class="bar"><h2 id="guideTitle">Portfolio guide</h2><button class="x" aria-label="Close Portfolio guide">×</button></div><p>A local model matches your question to a project or service. Your text stays on this device.</p><form id="question"><label>Ask about the work<input type="text" id="ask" required maxlength="180" placeholder="Can I see the bike website?"></label><button class="pill blue">Ask</button></form><div class="case-links"><button class="inklink">Pricing</button><button class="inklink">3D tours</button><button class="inklink">Games</button><button class="inklink">Tutorials</button></div><div id="answer" aria-live="polite"></div></dialog>
+<dialog id="reel" class="studio" aria-labelledby="reelTitle"><div class="bar"><h2 id="reelTitle">Studio reel</h2><button class="x" aria-label="Close Studio reel">×</button></div><video controls playsinline preload="none" poster="work/house-1.webp" aria-label="Silent montage of architectural concepts, web demos, gameplay and MinuteMastery"></video><p>House with Pool · Sangtaaq · GRYKE · Nebula Swarm · MinuteMastery · Timber Cabin</p><a class="inklink" href="nebula-swarm/">Game credits ↗</a></dialog>
+<dialog id="pavilion" class="studio" aria-labelledby="pavilionTitle"><div class="bar"><h2 id="pavilionTitle">Pavilion</h2><button class="x" aria-label="Close Pavilion">×</button></div><div class="house-body"><div id="model"></div><div class="settings"><p>Drag or use the arrows to orbit. Pinch or use + and − to zoom.</p><fieldset><legend>Light</legend><button data-time="day" aria-pressed="true">Day</button><button data-time="dusk" aria-pressed="false">Dusk</button></fieldset><fieldset><legend>Finish</legend><button data-finish="oak" aria-pressed="true">Oak</button><button data-finish="stone" aria-pressed="false">Stone</button><button data-finish="clay" aria-pressed="false">Clay</button></fieldset><fieldset><legend>Floor</legend><button data-floor="all" aria-pressed="true">All</button><button data-floor="ground" aria-pressed="false">Ground</button><button data-floor="upper" aria-pressed="false">Upper</button></fieldset><fieldset><legend>Camera</legend><button data-view="pool" aria-pressed="true">Pool</button><button data-view="front" aria-pressed="false">Front</button><button data-view="plan" aria-pressed="false">Plan</button></fieldset><label><input id="furnish" type="checkbox" checked> Furniture</label><button class="inklink" id="reset-house">Reset view</button><button class="pill blue" data-brief="architecture">Use this look ↗</button></div></div></dialog>
+<dialog id="arcade" class="studio" aria-labelledby="arcadeTitle"><div class="bar"><h2 id="arcadeTitle">Orbit Run</h2><button class="x" aria-label="Close Orbit Run">×</button></div><div id="gameboard"><canvas width="960" height="600" aria-label="Fly around the rocks and collect blue crystals. Drag or use the arrow keys."></canvas><div id="hud"></div><div id="ready"><strong>Orbit Run</strong><p>Collect blue crystals. Dodge rocks for 45 seconds with three shields.</p><button id="launch" class="pill blue">Launch</button></div></div><div class="bar"><span>Drag or use arrow keys to steer.</span><button id="pause" class="inklink" disabled>Pause</button></div></dialog>
+<dialog id="printlab" class="studio" aria-labelledby="printlabTitle"><div class="bar"><h2 id="printlabTitle">Loop press</h2><button class="x" aria-label="Close Loop press">×</button></div><div id="poster"></div><label>Loops<input id="loops" type="range" min="5" max="65" value="29"></label><label>Twist<input id="twist" type="range" min="1" max="90" value="17"></label><div class="bar"><label>Ink <input id="colour" type="color" value="#243ff3"></label><a class="pill blue" id="download" download="Loop-press.svg">Save SVG ↓</a></div></dialog>
 </main>
 <div class="ending">
 <div class="contact-sky extra" aria-hidden="true"><canvas class="silk"></canvas><div class="dust"></div></div>
@@ -286,4 +317,4 @@
 </dialog>
 <script src="main.js"></script><script src="motion.js"></script><script src="tour.js"></script>
 <script src="knot.js"></script><script src="effects.js"></script><script src="minute.js"></script>
-</body></html>
+<script src="studio.js"></script></body></html>
